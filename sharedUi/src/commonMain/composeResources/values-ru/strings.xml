@@ -826,4 +826,5 @@
         <item quantity="other">Продолжение через %1$s секунды</item>
     </plurals>
     <string name="models_reasoning_effort">Уровень рассуждений</string>
+    <string name="chat_composer_attach">Прикрепить изображение</string>
 </resources>

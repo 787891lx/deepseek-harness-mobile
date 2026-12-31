@@ -751,4 +751,5 @@
         <item quantity="other">%1$s 秒后继续工作</item>
     </plurals>
     <string name="models_reasoning_effort">推理力度</string>
+    <string name="chat_composer_attach">添加图片</string>
 </resources>

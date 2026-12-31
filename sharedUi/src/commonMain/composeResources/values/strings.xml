@@ -776,4 +776,5 @@
         <item quantity="other">Continuing in %1$s seconds</item>
     </plurals>
     <string name="models_reasoning_effort">Reasoning effort</string>
+    <string name="chat_composer_attach">Attach image</string>
 </resources>

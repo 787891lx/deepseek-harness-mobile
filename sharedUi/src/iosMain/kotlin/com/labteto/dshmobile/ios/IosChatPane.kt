@@ -18,6 +18,7 @@ import androidx.compose.runtime.setValue
 import androidx.compose.runtime.snapshotFlow
 import androidx.compose.runtime.withFrameNanos
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.interop.LocalUIViewController
 import androidx.compose.ui.layout.boundsInWindow
 import androidx.compose.ui.layout.onGloballyPositioned
 import androidx.compose.ui.platform.LocalDensity
@@ -136,6 +137,7 @@ internal fun IosChatPane(
     empty: @Composable () -> Unit,
 ) {
     val store = LocalSessionStore.current
+    val hostController = LocalUIViewController.current
     val sessionId by store.currentSessionId.collectAsState()
     val id = sessionId
     if (id == null) {
@@ -400,7 +402,12 @@ internal fun IosChatPane(
                 )
             }
         },
-        composerExtras = ChatComposerExtras(onOpenSheet = { showCommands = true }),
+        composerExtras = ChatComposerExtras(
+            onOpenSheet = { showCommands = true },
+            onAttachFile = {
+                iosPickFile(hostController) { files -> iosAddFiles(store, composer, files) }
+            },
+        ),
     )
     if (showModels) {
         IosModelsSheet(models = models, store = store, onDismiss = { showModels = false })
@@ -414,6 +421,16 @@ internal fun IosChatPane(
                 showCommands = false
             },
             onDismiss = { showCommands = false },
+            onAttachImage = {
+                showCommands = false
+                iosPickImage(hostController) { image ->
+                    if (image != null) iosAddImage(composer, image)
+                }
+            },
+            onAttachFile = {
+                showCommands = false
+                iosPickFile(hostController) { files -> iosAddFiles(store, composer, files) }
+            },
         )
     }
 }

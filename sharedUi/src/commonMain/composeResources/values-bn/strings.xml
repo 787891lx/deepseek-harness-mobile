@@ -776,4 +776,5 @@
         <item quantity="other">%1$s সেকেন্ড পরে কাজ চলবে</item>
     </plurals>
     <string name="models_reasoning_effort">রিজনিংয়ের মাত্রা</string>
+    <string name="chat_composer_attach">ছবি যোগ করুন</string>
 </resources>

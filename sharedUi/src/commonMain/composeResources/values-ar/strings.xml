@@ -876,4 +876,5 @@
         <item quantity="other">سيستمر العمل خلال %1$s ثانية</item>
     </plurals>
     <string name="models_reasoning_effort">مستوى التفكير</string>
+    <string name="chat_composer_attach">إرفاق صورة</string>
 </resources>

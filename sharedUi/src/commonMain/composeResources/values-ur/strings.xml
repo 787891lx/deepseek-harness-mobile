@@ -776,4 +776,5 @@
         <item quantity="other">%1$s سیکنڈ میں کام جاری ہوگا</item>
     </plurals>
     <string name="models_reasoning_effort">سوچنے کی سطح</string>
+    <string name="chat_composer_attach">تصویر منسلک کریں</string>
 </resources>

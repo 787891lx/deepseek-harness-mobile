@@ -751,4 +751,5 @@
         <item quantity="other">จะทำงานต่อใน %1$s วินาที</item>
     </plurals>
     <string name="models_reasoning_effort">ระดับการใช้เหตุผล</string>
+    <string name="chat_composer_attach">แนบรูปภาพ</string>
 </resources>

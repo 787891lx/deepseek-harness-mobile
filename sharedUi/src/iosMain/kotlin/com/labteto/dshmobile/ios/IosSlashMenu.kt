@@ -23,6 +23,8 @@ import androidx.compose.ui.unit.dp
 import com.labteto.dshmobile.core.wire.dto.CommandDescriptor
 import com.labteto.dshmobile.core.wire.dto.SkillEntry
 import com.labteto.dshmobile.shared.resources.Res
+import com.labteto.dshmobile.shared.resources.chat_composer_attach
+import com.labteto.dshmobile.shared.resources.chat_composer_attach_file
 import com.labteto.dshmobile.shared.resources.chat_composer_commands
 import com.labteto.dshmobile.ui.components.DsBottomSheet
 import com.labteto.dshmobile.ui.components.clickable
@@ -111,12 +113,15 @@ internal fun IosCommandSheet(
     skills: List<SkillEntry>,
     onPick: (IosSlashRow) -> Unit,
     onDismiss: () -> Unit,
+    onAttachImage: (() -> Unit)? = null,
+    onAttachFile: (() -> Unit)? = null,
 ) {
     val rows = remember(commands, skills) { iosSlashRows("", commands, skills) }
     DsBottomSheet(
         title = stringResource(Res.string.chat_composer_commands),
         onDismiss = onDismiss,
     ) {
+        IosAttachRows(onAttachImage = onAttachImage, onAttachFile = onAttachFile)
         if (rows.isEmpty()) {
             Text(
                 stringResource(Res.string.chat_composer_commands),
@@ -126,6 +131,40 @@ internal fun IosCommandSheet(
         } else {
             IosSlashRows(rows = rows, onPick = onPick)
         }
+    }
+}
+
+@Composable
+private fun IosAttachRows(
+    onAttachImage: (() -> Unit)?,
+    onAttachFile: (() -> Unit)?,
+) {
+    if (onAttachImage == null && onAttachFile == null) return
+    Column {
+        onAttachImage?.let { action ->
+            IosAttachRow(label = stringResource(Res.string.chat_composer_attach), onClick = action)
+        }
+        onAttachFile?.let { action ->
+            IosAttachRow(label = stringResource(Res.string.chat_composer_attach_file), onClick = action)
+        }
+        HorizontalDivider(color = DsTheme.colors.borderL1)
+    }
+}
+
+@Composable
+private fun IosAttachRow(label: String, onClick: () -> Unit) {
+    Row(
+        modifier = Modifier
+            .fillMaxWidth()
+            .clickable { onClick() }
+            .padding(horizontal = DsSpacing.medium, vertical = DsSpacing.small),
+        verticalAlignment = Alignment.CenterVertically,
+    ) {
+        Text(
+            label,
+            style = DsType.rowTitle,
+            color = DsTheme.colors.labelPrimary,
+        )
     }
 }
 

@@ -72,6 +72,8 @@ targets:
         NSLocalNetworkUsageDescription: DSH Mobile connects to the DeepSeek Harness running on your own computer. It only talks to the address you enter and does not look at anything else on your network.
         # Asked for the first time the Pair screen's scanner opens. Translated the same way.
         NSCameraUsageDescription: DSH Mobile uses the camera only to read the QR code on your relay’s pairing page. It does not take photos or record video.
+        # Asked for the first time a photo is chosen to send with a message.
+        NSPhotoLibraryUsageDescription: DSH Mobile lets you choose photos to send to the DeepSeek Harness on your computer.
         # The harness is plain HTTP by design, at an address the person types: usually
         # http://192.168.x.x:3080, sometimes a name on their own network or tailnet. ATS blocks plain
         # HTTP to anything but its local-network exemption, and a name that is not .local or an

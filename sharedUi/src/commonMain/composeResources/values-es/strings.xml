@@ -801,4 +801,5 @@
         <item quantity="many">Continuará en %1$s segundos</item>
     </plurals>
     <string name="models_reasoning_effort">Esfuerzo de razonamiento</string>
+    <string name="chat_composer_attach">Adjuntar imagen</string>
 </resources>

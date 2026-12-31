@@ -776,4 +776,5 @@
         <item quantity="other">%1$s सेकंड में काम जारी होगा</item>
     </plurals>
     <string name="models_reasoning_effort">रीज़निंग का स्तर</string>
+    <string name="chat_composer_attach">तस्वीर अटैच करें</string>
 </resources>
