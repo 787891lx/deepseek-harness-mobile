@@ -775,4 +775,5 @@
         <item quantity="one">%1$s সেকেন্ড পরে কাজ চলবে</item>
         <item quantity="other">%1$s সেকেন্ড পরে কাজ চলবে</item>
     </plurals>
+    <string name="models_reasoning_effort">রিজনিংয়ের মাত্রা</string>
 </resources>

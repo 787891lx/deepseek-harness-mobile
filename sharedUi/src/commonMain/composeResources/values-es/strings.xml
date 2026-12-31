@@ -800,4 +800,5 @@
         <item quantity="other">Continuará en %1$s segundos</item>
         <item quantity="many">Continuará en %1$s segundos</item>
     </plurals>
+    <string name="models_reasoning_effort">Esfuerzo de razonamiento</string>
 </resources>

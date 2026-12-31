@@ -145,6 +145,7 @@ internal fun IosChatPane(
     val sessions by store.sessions.collectAsState()
     val connection by store.connectionState.collectAsState()
     val models by store.models.collectAsState()
+    var showModels by remember { mutableStateOf(false) }
     val pendingApproval by store.pendingApproval.collectAsState()
     val pendingQuestions by store.pendingQuestions.collectAsState()
     val connectionError by store.connectionError.collectAsState()
@@ -352,7 +353,7 @@ internal fun IosChatPane(
                 fileCount = 0,
                 needsYou = pendingApproval?.sessionId == id || pendingQuestions?.sessionId == id,
                 onOpenDrawer = { onOpenSessions?.invoke() },
-                onOpenModels = {},
+                onOpenModels = { showModels = true },
                 onOpenHistory = {},
                 onOpenPresets = {},
                 onOpenSubagents = {},
@@ -361,13 +362,15 @@ internal fun IosChatPane(
                 onOpenWorkspace = {},
                 workspaceEnabled = false,
                 historyEnabled = false,
-                // The chip states the model; the picker is a later step.
-                modelsEnabled = false,
+                modelsEnabled = true,
                 listControl = if (onOpenSessions != null) ListControl.OpenDrawer else ListControl.None,
                 showTabs = false,
             )
         },
     )
+    if (showModels) {
+        IosModelsSheet(models = models, store = store, onDismiss = { showModels = false })
+    }
 }
 
 /** How long `-DshChatScroll older` waits for the page the transcript asked for before it reports what it has. */

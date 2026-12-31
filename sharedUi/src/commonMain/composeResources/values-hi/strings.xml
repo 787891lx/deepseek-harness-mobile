@@ -775,4 +775,5 @@
         <item quantity="one">%1$s सेकंड में काम जारी होगा</item>
         <item quantity="other">%1$s सेकंड में काम जारी होगा</item>
     </plurals>
+    <string name="models_reasoning_effort">रीज़निंग का स्तर</string>
 </resources>

@@ -750,4 +750,5 @@
     <plurals name="ux_b_countdown_seconds">
         <item quantity="other">จะทำงานต่อใน %1$s วินาที</item>
     </plurals>
+    <string name="models_reasoning_effort">ระดับการใช้เหตุผล</string>
 </resources>

@@ -750,4 +750,5 @@
     <plurals name="ux_b_countdown_seconds">
         <item quantity="other">%1$s 秒后继续工作</item>
     </plurals>
+    <string name="models_reasoning_effort">推理力度</string>
 </resources>

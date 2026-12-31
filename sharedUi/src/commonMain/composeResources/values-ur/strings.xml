@@ -775,4 +775,5 @@
         <item quantity="one">%1$s سیکنڈ میں کام جاری ہوگا</item>
         <item quantity="other">%1$s سیکنڈ میں کام جاری ہوگا</item>
     </plurals>
+    <string name="models_reasoning_effort">سوچنے کی سطح</string>
 </resources>

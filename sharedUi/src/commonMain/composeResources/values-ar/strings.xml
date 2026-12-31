@@ -875,4 +875,5 @@
         <item quantity="many">سيستمر العمل خلال %1$s ثانية</item>
         <item quantity="other">سيستمر العمل خلال %1$s ثانية</item>
     </plurals>
+    <string name="models_reasoning_effort">مستوى التفكير</string>
 </resources>
