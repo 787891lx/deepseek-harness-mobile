@@ -17,10 +17,7 @@ import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.selection.selectable
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.verticalScroll
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.Check
 import androidx.compose.material3.CircularProgressIndicator
-import androidx.compose.material3.Icon
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -246,10 +243,10 @@ private fun SelectedBadge(selected: Boolean) {
         contentAlignment = Alignment.Center,
     ) {
         if (selected) {
-            Icon(
-                Icons.Filled.Check,
-                contentDescription = null,
-                tint = colors.onAccent,
+            Text(
+                text = "✓",
+                color = colors.onAccent,
+                style = DsType.label12,
                 modifier = Modifier.size(14.dp),
             )
         }

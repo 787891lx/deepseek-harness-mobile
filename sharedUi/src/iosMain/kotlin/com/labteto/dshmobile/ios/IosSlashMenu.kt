@@ -208,7 +208,7 @@ private fun IosSlashRows(
                     }
                 }
                 if (row is IosSlashRow.Command) {
-                    row.descriptor.input?.let { hint ->
+                    row.descriptor.input?.hint?.takeIf { it.isNotBlank() }?.let { hint ->
                         Spacer(Modifier.width(DsSpacing.small))
                         Text(
                             hint,

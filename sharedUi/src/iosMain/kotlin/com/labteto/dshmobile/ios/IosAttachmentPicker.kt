@@ -1,6 +1,6 @@
 package com.labteto.dshmobile.ios
 
-import com.labteto.dshmobile.data.RpcResult
+import com.labteto.dshmobile.core.wire.RpcResult
 import com.labteto.dshmobile.data.SessionStore
 import com.labteto.dshmobile.ui.screens.main.AttachmentUri
 import com.labteto.dshmobile.ui.screens.main.ComposerDraft
@@ -11,8 +11,9 @@ import kotlinx.cinterop.addressOf
 import kotlinx.cinterop.useContents
 import kotlinx.cinterop.usePinned
 import kotlinx.coroutines.launch
-import okio.Buffer
+import kotlinx.io.Buffer
 import platform.Foundation.NSData
+import platform.Foundation.NSFileManager
 import platform.Foundation.NSURL
 import platform.Foundation.NSUUID
 import platform.UIKit.UIDocumentPickerDelegateProtocol
@@ -135,6 +136,7 @@ private fun updateIosFile(
     if (index >= 0) attachments[index] = transform(attachments[index] as PendingAttachment.File)
 }
 
+@OptIn(ExperimentalForeignApi::class)
 private fun toPendingImage(image: UIImage): PendingAttachment.Image? {
     val data = UIImageJPEGRepresentation(image, 0.9) ?: return null
     val bytes = data.toByteArray()
@@ -190,7 +192,7 @@ private class FilePickerDelegate(
 private fun readPickedFile(url: NSURL): IosPickedFile? {
     val access = url.startAccessingSecurityScopedResource()
     try {
-        val data = NSData.dataWithContentsOfURL(url) ?: return null
+        val data = NSFileManager.defaultManager.contentsAtPath(url.path ?: return null) ?: return null
         return IosPickedFile(
             bytes = data.toByteArray(),
             name = url.lastPathComponent ?: "file",
