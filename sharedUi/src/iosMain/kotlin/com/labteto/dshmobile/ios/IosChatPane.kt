@@ -62,7 +62,6 @@ import com.labteto.dshmobile.ui.screens.main.transcriptRows
 import com.labteto.dshmobile.ui.screens.main.workStepPolicyFor
 import kotlin.math.roundToInt
 import kotlinx.coroutines.delay
-import kotlinx.coroutines.launch
 import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.withTimeoutOrNull
@@ -152,12 +151,8 @@ internal fun IosChatPane(
     val commands by store.commands.collectAsState()
     val commandsAvailable by store.commandsAvailable.collectAsState()
     val skills by store.skills.collectAsState()
-    val subagents by store.subagents.collectAsState()
-    val currentSubagent by store.currentSubagent.collectAsState()
-    val agentTeam = rememberIosAgentTeam(conversation, currentSubagent != null, id, subagents)
     var showModels by remember { mutableStateOf(false) }
     var showCommands by remember { mutableStateOf(false) }
-    var showTeam by remember { mutableStateOf(false) }
     val pendingApproval by store.pendingApproval.collectAsState()
     val pendingQuestions by store.pendingQuestions.collectAsState()
     val connectionError by store.connectionError.collectAsState()
@@ -386,8 +381,6 @@ internal fun IosChatPane(
                 onOpenHistory = {},
                 onOpenPresets = {},
                 onOpenSubagents = {},
-                teamAvailable = agentTeam != null,
-                onOpenTeam = { showTeam = true },
                 onOpenDetails = null,
                 onTabChange = {},
                 onOpenWorkspace = {},
@@ -438,16 +431,6 @@ internal fun IosChatPane(
                 showCommands = false
                 iosPickFile(hostController) { files -> iosAddFiles(store, composer, files) }
             },
-        )
-    }
-    if (showTeam && agentTeam != null) {
-        IosAgentTeamSheet(
-            team = agentTeam,
-            onOpenTeammate = { childId ->
-                showTeam = false
-                store.composers.scope.launch { store.openSession(childId) }
-            },
-            onDismiss = { showTeam = false },
         )
     }
 }
