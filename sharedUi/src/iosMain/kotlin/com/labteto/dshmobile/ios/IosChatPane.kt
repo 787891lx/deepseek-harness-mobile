@@ -55,6 +55,7 @@ import com.labteto.dshmobile.ui.screens.main.RowDisclosureMemory
 import com.labteto.dshmobile.ui.screens.main.TranscriptMemory
 import com.labteto.dshmobile.ui.screens.main.WorkStepPresentation
 import com.labteto.dshmobile.ui.screens.main.basename
+import com.labteto.dshmobile.ui.screens.main.ChatComposerExtras
 import com.labteto.dshmobile.ui.screens.main.rememberChatActions
 import com.labteto.dshmobile.ui.screens.main.transcriptRows
 import com.labteto.dshmobile.ui.screens.main.workStepPolicyFor
@@ -145,7 +146,11 @@ internal fun IosChatPane(
     val sessions by store.sessions.collectAsState()
     val connection by store.connectionState.collectAsState()
     val models by store.models.collectAsState()
+    val commands by store.commands.collectAsState()
+    val commandsAvailable by store.commandsAvailable.collectAsState()
+    val skills by store.skills.collectAsState()
     var showModels by remember { mutableStateOf(false) }
+    var showCommands by remember { mutableStateOf(false) }
     val pendingApproval by store.pendingApproval.collectAsState()
     val pendingQuestions by store.pendingQuestions.collectAsState()
     val connectionError by store.connectionError.collectAsState()
@@ -184,6 +189,23 @@ internal fun IosChatPane(
     }
     val toast = rememberDsToast()
     val actions = rememberChatActions(composer, toast.second)
+
+    fun pickSlashRow(row: IosSlashRow) {
+        when (row) {
+            is IosSlashRow.Command -> if (row.descriptor.input == null) {
+                composer.text = ""
+                composer.selection = 0
+                actions.send(row.descriptor.line)
+            } else {
+                composer.text = row.descriptor.draftPrefix
+                composer.selection = composer.text.length
+            }
+            is IosSlashRow.Skill -> {
+                composer.text = "/${row.entry.name} "
+                composer.selection = composer.text.length
+            }
+        }
+    }
     // The report reads the actions of the composition it runs in, not the one it started in.
     val currentActions by rememberUpdatedState(actions)
     val composerLines = remember(id) { mutableIntStateOf(1) }
@@ -367,9 +389,32 @@ internal fun IosChatPane(
                 showTabs = false,
             )
         },
+        slashMenu = {
+            val slash = iosActiveSlash(composer.text, composer.selection)
+            if (slash != null) {
+                IosSlashMenu(
+                    query = slash,
+                    commands = if (commandsAvailable) commands else emptyList(),
+                    skills = skills,
+                    onPick = { row -> pickSlashRow(row) },
+                )
+            }
+        },
+        composerExtras = ChatComposerExtras(onOpenSheet = { showCommands = true }),
     )
     if (showModels) {
         IosModelsSheet(models = models, store = store, onDismiss = { showModels = false })
+    }
+    if (showCommands) {
+        IosCommandSheet(
+            commands = if (commandsAvailable) commands else emptyList(),
+            skills = skills,
+            onPick = { row ->
+                pickSlashRow(row)
+                showCommands = false
+            },
+            onDismiss = { showCommands = false },
+        )
     }
 }
 
