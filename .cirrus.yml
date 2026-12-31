@@ -1,0 +1,16 @@
+task:
+  name: iOS unsigned IPA
+  macos_instance:
+    image: ghcr.io/cirruslabs/macos-sonoma-xcode:latest
+  build_script:
+    - brew install xcodegen
+    - |
+      mem_mb=$(( $(sysctl -n hw.memsize) / 1024 / 1024 ))
+      heap_mb=$(( mem_mb * 3 / 4 ))
+      if [ "$heap_mb" -lt 4096 ]; then heap_mb=4096; fi
+      props="${GRADLE_USER_HOME:-$HOME/.gradle}/gradle.properties"
+      mkdir -p "$(dirname "$props")"
+      echo "org.gradle.jvmargs=-Xmx${heap_mb}m -Dfile.encoding=UTF-8 -XX:+UseParallelGC" >> "$props"
+      bash iosApp/scripts/build-unsigned-ipa.sh
+  ipa_artifacts:
+    path: build/ipa/*.ipa
